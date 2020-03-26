@@ -9,7 +9,13 @@ TODO: document where the values come from
 
 ### On Android
 
-Add the following to MainActivity:
+In MainActivity.cs, add the following to OnCreate():
+
+```c#
+AzureAuthenticationClientService.NativeParentView = this;
+```
+
+And add the following new method:
 
 ```c#
 protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
@@ -19,7 +25,7 @@ protected override void OnActivityResult(int requestCode, Result resultCode, Int
 }
 ``` 
 
-Add the following into AndroidManifest.xml:
+In AndroidManifest.xml, add this between the <application> tags:
 
 ```xml
 <activity android:name="microsoft.identity.client.BrowserTabActivity">
